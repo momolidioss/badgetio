@@ -62,6 +62,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol>
 <symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol>
 </svg>
 <style>
 .hero{background:var(--hero);padding:calc(env(safe-area-inset-top,0px) + 14px) 0 0}
@@ -98,7 +99,7 @@ div.pk{cursor:default}.front .tot{font-size:14px;font-weight:600;margin-top:6px;
 .e span.x{flex:1}.e strong,.e small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.e strong{font-weight:600}.e small{color:var(--soft);font-size:14px}.e b{font-weight:600;white-space:nowrap}
 .none{text-align:center;padding:26px 0;color:var(--soft)}.none .big{max-width:280px;margin:16px auto 0}
 </style>
-<section class="w after"><button class="ban" id="lob" hidden><svg class="i"><use href="#i-piggy-bank"/></svg><span id="lotx"></span><b>Choose</b></button><div class="ban warn" id="warn" role="status" hidden><svg class="i"><use href="#i-shopping-bag"/></svg><span id="warntx"></span></div><button class="ban" id="unpay" hidden><svg class="i"><use href="#i-banknote"/></svg><span id="unpaytx"></span><b>Cancel payday</b></button><button class="ban" id="paid" hidden><svg class="i"><use href="#i-banknote"/></svg><span>Got paid again?</span><b>Start new budget</b></button><button class="ban" id="repeat" hidden><svg class="i"><use href="#i-repeat"/></svg><span id="reptx"></span><b>Add</b></button>
+<section class="w after"><button class="ban warn" id="ghb" hidden><svg class="i"><use href="#i-smartphone"/></svg><span id="ghbt"></span><b>Fix</b></button><button class="ban" id="payb" hidden><svg class="i"><use href="#i-smartphone"/></svg><span id="paytx"></span><b>Check</b></button><button class="ban" id="lob" hidden><svg class="i"><use href="#i-piggy-bank"/></svg><span id="lotx"></span><b>Choose</b></button><div class="ban warn" id="warn" role="status" hidden><svg class="i"><use href="#i-shopping-bag"/></svg><span id="warntx"></span></div><button class="ban" id="unpay" hidden><svg class="i"><use href="#i-banknote"/></svg><span id="unpaytx"></span><b>Cancel payday</b></button><button class="ban" id="paid" hidden><svg class="i"><use href="#i-banknote"/></svg><span>Got paid again?</span><b>Start new budget</b></button><button class="ban" id="repeat" hidden><svg class="i"><use href="#i-repeat"/></svg><span id="reptx"></span><b>Add</b></button>
 <div class="hd"><h2>Latest</h2><button id="all">See all</button></div><ul class="e" id="latest"></ul><div class="none" id="n1"></div></section>
 </main>
 
@@ -126,7 +127,11 @@ div.pk{cursor:default}.front .tot{font-size:14px;font-weight:600;margin-top:6px;
 .mo{padding:14px 0}.mo p{display:flex;justify-content:space-between;margin-bottom:7px}.mo p span{color:var(--soft)}.mo div{display:flex;height:22px;border-radius:8px;overflow:hidden;background:var(--key)}.mo i{background:var(--c)}
 .key{display:flex;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin-top:6px}.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:6px}
 .set{display:grid;gap:26px;margin-top:20px}.set label{font-weight:600;display:block;margin-bottom:6px}.set p{color:var(--soft)}.inrow{display:flex;gap:10px}.inrow .big{width:auto;flex:none;min-height:48px;border-radius:14px;padding:0 22px}
-#mseg{grid-template-columns:1fr 1fr!important}.seg.look{grid-template-columns:repeat(3,1fr);--c:var(--ink)}.seg.look [aria-pressed=true]{color:var(--bg)}
+#mseg{grid-template-columns:1fr 1fr!important}.bk{display:flex;align-items:center;gap:4px;min-height:44px;margin:-12px 0 4px -6px;font-weight:600;color:var(--needs-i)}#paylist h2{font-size:19px;margin:24px 0 4px}#paylist .inrow{margin:6px 0 10px}#paylist .inrow .big{flex:1}
+.set .lnk{width:100%;text-align:left}.lnk span+span{color:var(--soft)}#always{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;width:100%;background:var(--key);border-radius:14px;padding:8px 16px;text-align:left}
+#always i{flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:var(--soft)}#always i::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .18s cubic-bezier(.23,1,.32,1)}#always[aria-pressed=true] i{background:var(--needs)}#always[aria-pressed=true] i::after{transform:translateX(20px)}
+#paylist small{white-space:normal}#ghf input{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 16px;border:0;border-radius:14px;background:var(--key);color:inherit;font:inherit;font-size:17px}#ghf{margin-bottom:14px}#pline{text-align:center;color:var(--soft)}
+.seg.look{grid-template-columns:repeat(3,1fr);--c:var(--ink)}.seg.look [aria-pressed=true]{color:var(--bg)}
 .set .row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;margin:0;border-bottom:1px solid var(--line);font-weight:400}.row input{accent-color:var(--needs);flex:none}.vol input{flex:1;height:44px;margin:0;max-width:220px}.vol output{width:48px;text-align:right;color:var(--soft)}.vol:has(:disabled){opacity:.4}
 .noswitch .row [switch]{appearance:none;-webkit-appearance:none;width:52px;height:32px;margin:0;border-radius:16px;background:var(--soft);position:relative;cursor:pointer;transition:background-color .15s}.noswitch .row [switch]::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .18s cubic-bezier(.23,1,.32,1)}.noswitch .row [switch]:checked{background:var(--needs)}.noswitch .row [switch]:checked::after{transform:translateX(20px)}
 .big.lite{background:var(--key);color:var(--ink)}
@@ -139,6 +144,7 @@ div.pk{cursor:default}.front .tot{font-size:14px;font-weight:600;margin-top:6px;
 <main class="w pg" id="v-ins" hidden><h1 id="itop">Insights</h1><p class="sub" id="isub"></p><div id="where"></div>
 <section id="past" hidden style="margin-top:30px"><h2>Recent budgets</h2><p class="key"><span class="needs">Needs</span><span class="wants">Wants</span><span class="savings">Savings</span></p><div id="trend"></div></section></main>
 
+<main class="w pg" id="v-pay" hidden><button id="payback" class="bk"><svg class="i"><use href="#i-chevron-left"/></svg>Back</button><h1 id="payh">Apple Pay</h1><p class="sub" id="paysub"></p><div id="paylist"></div></main>
 <main class="w pg" id="v-set" hidden><h1>Settings</h1><div class="set">
 <div><label id="lkl">Appearance</label><div class="seg look" id="look" role="group" aria-labelledby="lkl"><button data-l="">Auto</button><button data-l="light">Light</button><button data-l="dark">Dark</button></div></div>
 <section id="party"><h2 style="font-size:16px;font-weight:600;margin-bottom:4px">Payday celebration</h2>
@@ -147,6 +153,12 @@ div.pk{cursor:default}.front .tot{font-size:14px;font-weight:600;margin-top:6px;
 <div style="margin-top:12px"><button type="button" class="big lite" id="try">Try it</button></div></section>
 <form id="setup"><label for="income">Usual income</label><div class="inrow"><input class="fld" id="income" inputmode="decimal" autocomplete="off"><button class="big">Save</button></div><p id="split" style="margin-top:8px"></p></form>
 <section id="exh" hidden><h2 style="font-size:16px;font-weight:600">Paydays and extra money</h2><ul class="e" id="exl"></ul></section>
+<section><h2 style="font-size:16px;font-weight:600;margin-bottom:6px">Apple Pay payments</h2>
+<form id="ghf" autocomplete="off"><p style="margin-bottom:12px">Connect your private GitHub repository, and payments come in by themselves. Declined payments are skipped.</p>
+<label for="ghr">Private repository</label><input id="ghr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="yourname/budgetio-inbox"><label for="ghk" style="display:block;margin-top:12px">Key</label><input id="ghk" type="password" autocomplete="off" placeholder="github_pat_…"><button class="big" id="ghc" style="margin-top:12px">Connect</button></form>
+<div id="gho" hidden><p id="ghs" role="status"></p><div class="inrow" style="margin:12px 0"><button type="button" class="big lite" id="ghn" style="flex:1">Check now</button><button type="button" class="big lite" id="ghd" style="flex:1">Disconnect</button></div><button type="button" class="row lnk" id="gha"><span>Copy address for the shortcut</span><span id="ghi"></span></button></div>
+<label class="row" for="p-auto">Add known shops by itself<input type="checkbox" switch id="p-auto"></label><button type="button" class="row lnk" id="toshops"><span>My shops</span><span id="shopn"></span></button>
+<button type="button" class="big lite" id="imp" style="margin-top:14px">Import from txt file (backup way)</button><input type="file" id="txt" accept=".txt,text/plain" hidden></section>
 <div id="csvbox"><button class="big lite" id="csv">Export this budget as CSV</button></div>
 <section><h2 style="font-size:16px;font-weight:600;margin-bottom:6px">Backup</h2><p style="margin-bottom:12px">Your entries are stored only on this device. Save a backup file now and then.</p><div class="inrow"><button class="big lite" id="bak" style="flex:1">Save backup</button><button class="big lite" id="res" style="flex:1">Restore</button></div><input type="file" id="file" accept=".json,application/json" hidden></section></div></main>
 
@@ -177,9 +189,9 @@ dialog[open]{animation:up .28s cubic-bezier(.32,.72,0,1)}@keyframes up{from{tran
 </style>
 <dialog id="sheet" aria-labelledby="ftitle"><form id="form">
 <div class="dh"><button type="button" id="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button><h2 id="ftitle">New entry</h2><i style="width:44px"></i></div>
-<output id="amt" aria-label="Amount"></output><p id="hint" hidden></p><div class="seg look" id="mseg" role="group" aria-label="Kind of money"><button type="button" data-k="pay">Payday</button><button type="button" data-k="income">Extra money</button></div><div class="seg" id="seg"></div><div class="cats" id="cats"></div>
+<output id="amt" aria-label="Amount"></output><p id="hint" hidden></p><p id="pline" hidden></p><div class="seg look" id="mseg" role="group" aria-label="Kind of money"><button type="button" data-k="pay">Payday</button><button type="button" data-k="income">Extra money</button></div><div class="seg" id="seg"></div><div class="cats" id="cats"></div>
 <div class="opt" id="opt"><label class="dt"><svg class="i"><use href="#i-calendar"/></svg><span id="dtx">Today</span><input type="date" id="day" aria-label="Date"></label><input id="note" maxlength="80" placeholder="Note" aria-label="Note" autocomplete="off"><button type="button" id="rep" aria-pressed="false"><svg class="i"><use href="#i-repeat"/></svg>Monthly</button></div>
-<div class="pad" id="pad"></div><div class="fin"><button type="button" id="del" aria-label="Delete entry" hidden><svg class="i"><use href="#i-trash-2"/></svg></button><span class="sv"><button class="big" id="save">Add</button></span></div>
+<button type="button" id="always" aria-pressed="true" hidden><span id="alwtx"></span><i></i></button><div class="pad" id="pad"></div><div class="fin"><button type="button" id="del" aria-label="Delete entry" hidden><svg class="i"><use href="#i-trash-2"/></svg></button><span class="sv"><button class="big" id="save">Add</button></span></div>
 </form></dialog>
 <style>
 #lo[open]{display:grid;gap:10px;padding:26px 20px calc(env(safe-area-inset-bottom,0px) + 20px);text-align:center}#lo h2{font-size:26px}#lo p{color:var(--soft);margin-bottom:8px}
@@ -199,7 +211,7 @@ dialog[open]{animation:up .28s cubic-bezier(.32,.72,0,1)}@keyframes up{from{tran
 {
 // All data lives on this device: one JSON object in localStorage, path -> entry
 const KEY='budget-v1',subsL=[];let store={};
-const good=o=>!!o&&typeof o==='object'&&!Array.isArray(o)&&Object.entries(o).every(([k,v])=>v&&typeof v==='object'&&(/^data\/users\/me\/\d{4}-\d\d$/.test(k)?v.income>0:/^data\/users\/me\/pay-\d{4}-\d\d-\d\d$/.test(k)?v.pay>0:/^data\/users\/me\/\d{4}-\d\d\/tx\/[\w-]+$/.test(k)&&Number.isInteger(v.a)&&typeof v.c==='string'&&typeof v.d==='string'&&typeof (v.n??'')==='string'));
+const good=o=>!!o&&typeof o==='object'&&!Array.isArray(o)&&Object.entries(o).every(([k,v])=>v&&typeof v==='object'&&(/^data\/users\/me\/\d{4}-\d\d$/.test(k)?v.income>0:/^data\/users\/me\/pay-\d{4}-\d\d-\d\d$/.test(k)?v.pay>0:/^data\/users\/me\/apay$/.test(k)?typeof v.shops==='object'&&Array.isArray(v.pend):/^data\/users\/me\/seen-\d{4}-\d\d$/.test(k)?typeof v.k==='object':/^data\/users\/me\/\d{4}-\d\d\/tx\/[\w-]+$/.test(k)&&Number.isInteger(v.a)&&typeof v.c==='string'&&typeof v.d==='string'&&typeof (v.n??'')==='string'));
 const commit=n=>{localStorage.setItem(KEY,JSON.stringify(n));store=n;subsL.forEach(f=>f())};
 const D=p=>({id:p.split('/').pop(),set:async d=>commit({...store,[p]:d}),delete:async()=>{const n={...store};delete n[p];commit(n)}});
 const local={first:()=>Object.keys(store).filter(k=>k.includes('/tx/')).map(k=>k.split('/')[3]).sort()[0],doc:D,collection:p=>({doc:id=>D(p+'/'+(id||Date.now().toString(36)+Math.random().toString(36).slice(2,8))),
@@ -226,7 +238,7 @@ const cents=s=>{s=s.replace(/[\s€]/g,'');if(!/^\d[\d.,]*$/.test(s))return null
   if(i>=0&&after<=2){w=s.slice(0,i);d=s.slice(i+1)}else if(i>=0&&!/^\d{1,3}([.,]\d{3})+$/.test(s))return null;
   const v=Number(w.replace(/[.,]/g,''))*100+Number((d+'00').slice(0,2));return v<=1e10?v:null};
 
-let db,uid,dl=null,ym=today().slice(0,7),view='home',fl='',sel='',edit=null,ready=false,dead=false,late=false,inc={},tx={},ex={},subs={},pays=[],ps,scope='m',cm='d',cy='',timer;const MAXSUBS=1e9;
+let db,uid,dl=null,ym=today().slice(0,7),view='home',fl='',sel='',edit=null,ready=false,dead=false,late=false,inc={},tx={},ex={},subs={},pays=[],ps,scope='m',cm='d',cy='',timer,AP={auto:true,shops:{},pend:[]},seen={},skipped=0;const MAXSUBS=1e9;
 let F={a:'',b:'needs',c:'Groceries',d:'',n:'',r:false};
 const base=()=>'data/users/'+uid, col=m=>db.collection(base()+'/'+m+'/tx');
 const regular=()=>{const k=Object.keys(inc).sort().pop();return k?inc[k]:50000}; // usual income: 500 euros unless changed in Settings
@@ -248,7 +260,11 @@ const label=p=>!p.s?(p.e?'Before '+sd(p.e):'Budgetio'):p.e?`${sd(p.s)} to ${sd(p
 function need(){const {a,i}=per();for(const k of[i,i-1])if(a[k])monthsOf(a[k]).forEach(watch);a.slice(-6).forEach(x=>x.s&&monthsOf(x).forEach(watch))}
 function goP(i){const {a}=per();ps=i>=a.length-1?undefined:a[Math.max(0,i)].s;need();draw()}
 function goDate(d){ym=d.slice(0,7);watch(ym);const a=periods(),i=a.findIndex(x=>inP(x,d));goP(i<0?a.length-1:i)}
-function baseDocs(docs){inc={};pays=[];for(const d of docs){const v=d.data();if(/^\d{4}-\d\d$/.test(d.id)&&v.income>0)inc[d.id]=v.income;
+function baseDocs(docs){inc={};pays=[];AP={auto:true,shops:{},pend:[]};seen={};for(const d of docs){const v=d.data();
+  if(d.id==='apay'){AP.auto=v.auto!==false;for(const [k,s] of Object.entries(v.shops||{}))if(W2.includes(s?.b)&&typeof s.c==='string')AP.shops[k]={b:s.b,c:s.c,n:String(s.n||k)};
+    AP.pend=(Array.isArray(v.pend)?v.pend:[]).filter(x=>x&&typeof x.k==='string'&&Number.isInteger(x.a)&&/^\d{4}-\d\d-\d\d$/.test(x.d))}
+  if(/^seen-\d{4}-\d\d$/.test(d.id))for(const k of Object.keys(v.k||{}))seen[k]=d.id;
+  if(/^\d{4}-\d\d$/.test(d.id)&&v.income>0)inc[d.id]=v.income;
   if(/^pay-\d{4}-\d\d-\d\d$/.test(d.id)&&v.pay>0)pays.push({id:d.id,b:'pay',a:v.pay,d:d.id.slice(4),t:v.t,c:'Payday',n:'',saved:v.saved,lo:['add','save','none'].includes(v.lo)?v.lo:undefined,la:v.la>0?v.la:0})}
   pays.sort((a,b)=>a.d.localeCompare(b.d));need()}
 
@@ -258,7 +274,7 @@ const fail=()=>{dead=true;draw()};
 function watch(m){if(subs[m]||!db||Object.keys(subs).length>=MAXSUBS)return;subs[m]=col(m).onSnapshot(s=>{
   const A=s.docs.map(d=>({id:d.id,...d.data()})).filter(t=>Number.isFinite(t.a)&&/^\d{4}-\d\d-\d\d$/.test(t.d));tx[m]=A.filter(t=>B[t.b]);ex[m]=A.filter(t=>t.b==='income');draw()},fail)}
 function go(m){if(m!==ym)sel='';ym=m;watch(m);draw()}
-function show(v,all){const from=view;view=v;sel='';scope=all?'p':'m';cm='d';for(const x of['home','list','ins','set'])$('v-'+x).hidden=x!==v;const c=all?from:v;document.querySelectorAll('[data-v]').forEach(b=>b.dataset.v===c?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0);
+function show(v,all){const from=view;view=v;sel='';scope=all?'p':'m';cm='d';for(const x of['home','list','ins','set','pay'])$('v-'+x).hidden=x!==v;const c=all?from:v;document.querySelectorAll('[data-v]').forEach(b=>b.dataset.v===c?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0);
   if(v==='set')$('income').value=(regular()/100).toFixed(2).replace('.',',').replace(',00','');draw()}
 
 $('pks').innerHTML=K.map(k=>k==='savings'?`<div class="pk savings" id="pk-savings" role="group" aria-label="Savings sent?"><i class="back"></i><i class="note"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M20.89 28.53Q19.14 28.53 17.89 28.01Q16.64 27.48 15.93 26.5Q15.22 25.52 15.06 24.13Q14.9 22.75 15.33 21.03Q15.87 18.86 17.11 17.15Q18.34 15.44 20.18 14.45Q22.03 13.47 24.39 13.47Q25 13.47 25.62 13.53Q26.24 13.59 26.82 13.71Q27.41 13.82 27.92 13.99Q28.43 14.15 28.82 14.34L27.62 18Q26.96 17.57 26.3 17.35Q25.65 17.12 25.06 17.04Q24.48 16.95 24.01 16.95Q23 16.95 22.13 17.41Q21.27 17.87 20.62 18.77Q19.98 19.67 19.64 21.02Q19.43 21.86 19.45 22.61Q19.48 23.36 19.77 23.93Q20.07 24.51 20.69 24.84Q21.31 25.17 22.3 25.17Q22.78 25.17 23.38 25.11Q23.98 25.04 24.67 24.83Q25.35 24.63 26.1 24.24L25.38 27.84Q24.89 28.04 24.34 28.17Q23.79 28.3 23.2 28.38Q22.6 28.46 22.02 28.5Q21.43 28.53 20.89 28.53ZM13.18 23.4 13.62 21.62Q14.75 21.62 15.81 21.62Q16.86 21.62 17.8 21.62H20.33Q21.26 21.62 22.32 21.62Q23.38 21.62 24.52 21.62L24.08 23.4Q22.94 23.4 21.88 23.4Q20.82 23.4 19.89 23.4H17.36Q16.42 23.4 15.37 23.4Q14.31 23.4 13.18 23.4ZM13.88 20.56 14.33 18.79Q15.46 18.79 16.52 18.79Q17.57 18.79 18.5 18.79H21.67Q22.6 18.79 23.66 18.79Q24.72 18.79 25.85 18.79L25.41 20.56Q24.28 20.56 23.22 20.56Q22.16 20.56 21.22 20.56H18.06Q17.13 20.56 16.07 20.56Q15.02 20.56 13.88 20.56Z"/></svg></i><span class="front"><span>Savings</span><small></small><span class="yn"><button data-s="0" aria-label="No, not this time">${ic('x')}</button><button data-s="1" aria-label="Yes, sent">${ic('check')}</button></span><small class="tot" id="tot"></small></span></div>`:`<button class="pk ${k}" id="pk-${k}" data-k="${k}"><i class="back"></i><i class="note"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M20.89 28.53Q19.14 28.53 17.89 28.01Q16.64 27.48 15.93 26.5Q15.22 25.52 15.06 24.13Q14.9 22.75 15.33 21.03Q15.87 18.86 17.11 17.15Q18.34 15.44 20.18 14.45Q22.03 13.47 24.39 13.47Q25 13.47 25.62 13.53Q26.24 13.59 26.82 13.71Q27.41 13.82 27.92 13.99Q28.43 14.15 28.82 14.34L27.62 18Q26.96 17.57 26.3 17.35Q25.65 17.12 25.06 17.04Q24.48 16.95 24.01 16.95Q23 16.95 22.13 17.41Q21.27 17.87 20.62 18.77Q19.98 19.67 19.64 21.02Q19.43 21.86 19.45 22.61Q19.48 23.36 19.77 23.93Q20.07 24.51 20.69 24.84Q21.31 25.17 22.3 25.17Q22.78 25.17 23.38 25.11Q23.98 25.04 24.67 24.83Q25.35 24.63 26.1 24.24L25.38 27.84Q24.89 28.04 24.34 28.17Q23.79 28.3 23.2 28.38Q22.6 28.46 22.02 28.5Q21.43 28.53 20.89 28.53ZM13.18 23.4 13.62 21.62Q14.75 21.62 15.81 21.62Q16.86 21.62 17.8 21.62H20.33Q21.26 21.62 22.32 21.62Q23.38 21.62 24.52 21.62L24.08 23.4Q22.94 23.4 21.88 23.4Q20.82 23.4 19.89 23.4H17.36Q16.42 23.4 15.37 23.4Q14.31 23.4 13.18 23.4ZM13.88 20.56 14.33 18.79Q15.46 18.79 16.52 18.79Q17.57 18.79 18.5 18.79H21.67Q22.6 18.79 23.66 18.79Q24.72 18.79 25.85 18.79L25.41 20.56Q24.28 20.56 23.22 20.56Q22.16 20.56 21.22 20.56H18.06Q17.13 20.56 16.07 20.56Q15.02 20.56 13.88 20.56Z"/></svg></i><span class="front"><span>${B[k].n}</span><b></b><small></small></span></button>`).join('');
@@ -307,6 +323,7 @@ function draw(){
     f[1].textContent=f0.format(!p.pay?Math.round(S[k]/100):over?Math.ceil(-l/100):Math.floor(l/100));if(!pays.length&&!S[k])f[1].innerHTML=ic('lock');f[2].textContent=!pays.length&&!S[k]?'Locked':!p.pay?'spent':over?`over ${f0.format(Math.floor(T/100))}`:`left of ${f0.format(Math.floor(T/100))}`}
   const R=loaded?repeats():[];$('repeat').hidden=!R.length;$('reptx').textContent=`${R.length} monthly ${R.length>1?'entries':'entry'} from your last budget, ${eur(sum(R))}`;
   const mix=[...S.L,...S.X,...(p.pay?[p.pay]:[]),...leftRow(p)].sort(newest),money=[...pays,...Object.values(ex).flat()].sort(newest).slice(0,12);
+  $('payb').hidden=!loaded||!AP.pend.length;$('paytx').textContent=`${AP.pend.length} Apple Pay ${AP.pend.length===1?'payment':'payments'} to check`;if(view==='pay')drawPay();$('p-auto').checked=AP.auto;$('shopn').textContent=Object.keys(AP.shops).length+' ›';
   $('latest').innerHTML=rows(mix.slice(0,5));$('exl').innerHTML=rows(money);$('exh').hidden=!money.length;$('all').hidden=!S.L.length;$('latest').previousElementSibling.hidden=!mix.length&&!p.pay;
   $('n1').innerHTML=loaded&&p.pay&&!S.L.length?'What did you spend on last?<button class="big" data-add>Add your first entry</button>':'';
   if(view==='list'){const G=scope==='m'&&cm!=='d';$('cm').hidden=scope==='p';$('big').hidden=!G;document.querySelectorAll('#cm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cm));
@@ -329,7 +346,11 @@ function draw(){
     $('trend').innerHTML=M.map(x=>{const s=stats(x),v=[s.needs,s.wants,s.sv],D=Math.max(s.out+s.sv,s.I);return `<div class="mo"><p><strong>${label(x)}</strong><span>${eur(s.out)} spent</span></p><div>${K.map((k,i)=>`<i class="${k}" style="width:${v[i]/D*100}%"></i>`).join('')}</div></div>`}).join('')}
   if(view==='set'){const v=cents($('income').value)||regular();$('split').textContent=`Filled in for you on each payday: ${eur(Math.round(v*.5))} for needs, ${eur(Math.round(v*.3))} for wants and ${eur(Math.round(v*.2))} for savings.`;$('csvbox').hidden=!dl||!mix.length}
 }
-function form(){
+function form(){form0();const P=F.pay||F.shop;$('pline').hidden=!F.pay;$('always').hidden=!F.pay;$('pad').hidden=!!P&&F.pay?.r!=='text';$('amt').hidden=!!F.shop;$('del').setAttribute('aria-label',F.pay?'Skip this payment':F.shop?'Forget this shop':'Delete entry');if(!P)return;
+  $('opt').hidden=true;$('del').hidden=false;$('ftitle').textContent=F.pay?`What is ${F.pay.m}?`:F.shop.n;
+  if(F.pay){$('pline').textContent=F.pay.r==='text'?`${sd(F.pay.d)} at ${F.pay.h}. Wallet says: ${F.pay.x}`:`${dname(F.pay.d,1)} at ${F.pay.h}, with Apple Pay`;$('alwtx').textContent=`Always use this for ${F.pay.m}`;$('always').setAttribute('aria-pressed',F.r);if(F.c&&cents(F.a))$('save').textContent=`Add to ${F.c}`}
+  else{$('save').disabled=!F.c;$('save').textContent=F.c?`Use ${F.c} for ${F.shop.n}`:'Pick a category'}}
+function form0(){$('opt').hidden=false;
   const a=cents(F.a.replace(/,$/,''))||0;$('amt').textContent=(F.a||'0')+' €';$('amt').className=F.a?'':'z';
   const Y=F.b==='pay',M=Y||F.b==='income';$('hint').hidden=$('mseg').hidden=!M;if(edit||!pays.length)$('mseg').hidden=true;$('seg').hidden=$('cats').hidden=$('rep').hidden=M;$('note').hidden=Y;$('opt').className=M?'opt two':'opt';$('note').placeholder=M?'Where from?':'Note';
   $('dtx').textContent=F.d?dname(F.d,1):'Today';$('del').hidden=!edit;
@@ -344,7 +365,7 @@ function form(){
 let need1=false; // the payday page was opened by trying to add an entry first
 let lastB='needs',lastC='Groceries';
 const euros=c=>(c/100).toFixed(2).replace('.',',').replace(',00','');
-function open(t,money,k){if(!ready)return;const need=!t&&!pays.length;if(need){need1=money!=='pay';money='pay'}else need1=false;edit=t||null;if(B[F.b]){lastB=F.b;lastC=F.c}
+function open(t,money,k){if(!ready)return;const need=!t&&!pays.length;if(need){need1=money!=='pay';money='pay'}else need1=false;edit=t||null;if(B[F.b]&&!F.pay&&!F.shop){lastB=F.b;lastC=F.c}
   if(t)F={a:euros(t.a),b:t.b,c:t.c,d:t.d,n:t.n||'',r:!!t.r};
   else if(money==='pay')F={a:euros(regular()),b:'pay',c:'Payday',d:'',n:'',r:false,fresh:true};
   else{const {a,i}=per(),p=a[i],cal=view==='list'&&scope==='m'&&cm==='d',cur=today().slice(0,7);
@@ -368,7 +389,7 @@ function confetti(){if(calm.matches)return;const c=$('conf'),x=c.getContext('2d'
   let t0;const G=H*1.55,run=my=>{const f=now=>{t0??=now;const t=(now-t0)/1000;if(party!==my)return;x.clearRect(0,0,W,H);if(t>2.8){c.hidden=true;return}
     x.globalAlpha=Math.min(1,(2.8-t)*2);for(const p of P){const d=(1-Math.exp(-1.6*t))/1.6;x.save();x.translate(p.x+p.vx*d,p.y+p.vy*d+G*t*t/2.6);x.rotate(p.r+p.v*t);x.scale(1,Math.cos(p.v*t*1.3));x.fillStyle=p.c;if(p.k===1){x.beginPath();x.arc(0,0,p.s/2,0,7);x.fill()}else x.fillRect(-p.s/2,-p.s/3,p.s,p.s*(p.k?.45:.7));x.restore()}requestAnimationFrame(f)};requestAnimationFrame(f)};run(++party)}
 let party=0;
-const body=({id,...t})=>t;
+const body=({id,...t})=>{if(!t.pk)delete t.pk;return t};
 
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(b.dataset.v==='list'){fl='';$('q').value=''}show(b.dataset.v)});
 $('add').onclick=()=>open();$('n1').onclick=$('n2').onclick=e=>e.target.closest('[data-add]')&&open();
@@ -396,18 +417,18 @@ $('seg').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k&&k!==F.b
 $('cats').onclick=e=>{const c=e.target.closest('button')?.dataset.c;if(c){F.c=c;form();$('cats').querySelector(`[data-c="${c}"]`).focus({preventScroll:true})}};
 $('day').onchange=()=>{F.d=$('day').value;form()};$('note').oninput=()=>F.n=$('note').value;$('rep').onclick=()=>{F.r=!F.r;form()};
 $('sheet').onkeydown=e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey)return;if(/^\d$/.test(e.key))type(e.key);else if(e.key===','||e.key==='.')type(',');else if(e.key==='Backspace')type('<')};
-$('close').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
-$('form').onsubmit=async e=>{e.preventDefault();const a=cents(F.a.replace(/,$/,'')),d=F.d||today(),m=d.slice(0,7);if(!a||!F.c||$('save').disabled)return;
+$('sheet').onclose=()=>{if(F.pay||F.shop)F={a:'',b:lastB,c:lastC,d:'',n:'',r:false}};$('close').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
+$('form').onsubmit=async e=>{e.preventDefault();if(F.pay||F.shop)return savePay();const a=cents(F.a.replace(/,$/,'')),d=F.d||today(),m=d.slice(0,7);if(!a||!F.c||$('save').disabled)return;
   if(m>shift(today().slice(0,7),1)){F.d='';$('day').value='';form();return}
   if(F.b==='pay'){const old=edit;if(d>today()){F.d='';$('day').value='';form();return}if(!old)ready2play();$('save').disabled=true;const ok=await write(payRef(d).set(payBody({a,t:old?.t,saved:old?.saved,lo:old?.lo,la:old?.la})));if(ok&&old&&old.d!==d)await write(payRef(old.d).delete());
     $('sheet').close();if(ok){goDate(d);if(!old){if(view!=='home')show('home');chime();confetti();if(per().i===periods().length-1)setTimeout(askLeft,calm.matches?300:2300)}toast(old?'Changes saved':'New budget started',old?null:()=>{ps=undefined;write(payRef(d).delete())})}return}
   const old=edit,same=old&&old.d.slice(0,7)===m,ref=same?col(m).doc(old.id):col(m).doc();$('save').disabled=true;
-  const ok=await write(ref.set({a,b:F.b,c:F.c,n:F.n.trim(),d,r:F.r,t:old?.t||Date.now(),...(old?.src?{src:old.src}:{})}));
+  const ok=await write(ref.set({a,b:F.b,c:F.c,n:F.n.trim(),d,r:F.r,t:old?.t||Date.now(),...(old?.src?{src:old.src}:{}),...(old?.pk?{pk:old.pk}:{})}));
   if(ok&&old&&!same)await write(col(old.d.slice(0,7)).doc(old.id).delete());
   $('sheet').close();if(!ok)return;if(m!==ym&&sel)sel='';goDate(d);
   if(F.b==='wants'&&!old){const {a:A,i}=per(),S=stats(A[i]),T=Math.round(S.I*.3);if(A[i].pay&&i===A.length-1&&S.wants-a<T*.8&&S.wants>=T*.8&&S.wants<=T)return toast(`Careful: ${Math.floor(S.wants/T*100)}% of your wants is used`,()=>write(ref.delete()))}toast(old?'Changes saved':`${eur(a)} added to ${F.b==='income'?'your budget':F.c}`,old?null:()=>write(ref.delete()))};
-$('del').onclick=async()=>{const t=edit;$('sheet').close();if(t.b==='pay')return dropPay(t);const r=col(t.d.slice(0,7)).doc(t.id);if(await write(r.delete()))toast('Entry deleted',()=>write(r.set(body(t))))};
-$('repeat').onclick=async()=>{const R=repeats(),{a,i}=per(),p=a[i];$('repeat').disabled=true;for(const t of R){const d=dateIn(p,Number(t.d.slice(8)));if(!await write(col(d.slice(0,7)).doc().set({...body(t),d,src:rootOf(t),t:Date.now()})))break}$('repeat').disabled=false};
+$('del').onclick=async()=>{if(F.pay||F.shop)return dropPayItem();const t=edit;$('sheet').close();if(t.b==='pay')return dropPay(t);const r=col(t.d.slice(0,7)).doc(t.id);if(await write(r.delete()))toast('Entry deleted',()=>write(r.set(body(t))))};
+$('repeat').onclick=async()=>{const R=repeats(),{a,i}=per(),p=a[i];$('repeat').disabled=true;for(const t of R){const d=dateIn(p,Number(t.d.slice(8)));if(!await write(col(d.slice(0,7)).doc().set({...body({...t,pk:undefined}),d,src:rootOf(t),t:Date.now()})))break}$('repeat').disabled=false};
 $('income').oninput=draw;$('setup').onsubmit=async e=>{e.preventDefault();const v=cents($('income').value);if(!v)return toast('Enter an amount such as 500 or 950,50.');$('income').blur();
   if(ready&&await write(db.doc(base()+'/'+today().slice(0,7)).set({income:v})))toast('Usual income saved')};
 $('csv').onclick=async()=>{const c=s=>{s=String(s??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
@@ -422,20 +443,104 @@ $('p-vol').oninput=e=>{PS.vol=+e.target.value;$('p-volx').textContent=PS.vol+'%'
 $('try').onclick=()=>{ready2play();chime();confetti()};partyUI();
 const root=document.documentElement,lookUI=()=>document.querySelectorAll('#look button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===(root.dataset.look||'')));
 $('look').onclick=e=>{const l=e.target.closest('button')?.dataset.l;if(l==null)return;if(l)root.dataset.look=l;else delete root.dataset.look;try{l?localStorage.setItem('look',l):localStorage.removeItem('look')}catch{}lookUI()};lookUI();
+// ---- Apple Pay payments, from lines such as: 24 Dec 2026 at 03:30;Piraeus Bank SA;Revolut;10,00 €
+const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12,'ιαν':1,'φεβ':2,'μαρ':3,'απρ':4,'μαι':5,'μαϊ':5,'μαΐ':5,'ιουν':6,'ιουλ':7,'αυγ':8,'σεπ':9,'οκτ':10,'νοε':11,'δεκ':12};
+const skey=m=>m.trim().toLowerCase().replace(/\s+/g,' ');
+function when(s){s=s.replace(/[\u202f\u00a0]/g,' ').trim();const t=s.match(/(\d{1,2}):(\d\d)(?::\d\d)?\s*([ap])?/i);let y,m,d,x=s.match(/^(\d{1,2})[/.](\d{1,2})[/.](\d{2,4})/);
+  if(x)[d,m,y]=[+x[1],+x[2],+x[3]];else if(x=s.match(/^(\d{4})-(\d\d)-(\d\d)/))[y,m,d]=[+x[1],+x[2],+x[3]];
+  else if(x=s.match(/^(\d{1,2})\s+(\p{L}+)\.?,?\s+(\d{4})/u)||(x=s.match(/^(\p{L}+)\.?\s+(\d{1,2}),?\s+(\d{4})/u))&&(x=[0,x[2],x[1],x[3]])){const w=x[2].toLowerCase();[d,m,y]=[+x[1],MON[w.slice(0,4)]||MON[w.slice(0,3)],+x[3]]}
+  if(!t||!m||m>12||!d)return null;if(y<100)y+=2000;if(d>new Date(y,m,0).getDate())return null;let H=+t[1];if(t[3])H=H%12+(/p/i.test(t[3])?12:0);return{d:y+'-'+pad(m)+'-'+pad(d),h:pad(H)+':'+t[2]}}
+function readPays(text){const out=[],n={};let no=0;for(const l of text.replace(/^\ufeff/,'').split(/\r?\n/)){const c=l.split(';');if(c.length<4)continue;const w=when(c[0]),x=c.at(-1).replace(/[\u202f\u00a0]/g,' ').trim(),m=c.slice(2,-1).join(';').trim();if(!w||!x)continue;
+    if(/declin|fail|cancel|reject|απορρ|απέτυχ|ακυρ/i.test(x)){no++;continue} // a payment that did not go through is never an expense
+    const ok=x.match(/^€?\s*(\d[\d.,]*)\s*€?$/),any=x.match(/\d[\d.,]*/),a=any&&cents(any[0].replace(/[.,]$/,''));if(!a)continue;
+    const k0=`${w.d} ${w.h}|${skey(m)}|${a}`;n[k0]=(n[k0]||0)+1;out.push({k:k0+(n[k0]>1?'#'+n[k0]:''),...w,m:m||'Unknown shop',a,x,ok:!!ok&&x.includes('€')})}
+  return{out,no}}
+const apRef=()=>db.doc(base()+'/apay'),saveAP=()=>write(apRef().set({auto:AP.auto,shops:AP.shops,pend:AP.pend}));
+async function markSeen(ks,off){const M={};for(const k of ks)(M['seen-'+k.slice(0,7)]??=[]).push(k);for(const [id,L] of Object.entries(M)){const all={};for(const k in seen)if(seen[k]===id)all[k]=1;for(const k of L){if(off)delete all[k];else all[k]=1}if(!await write(db.doc(base()+'/'+id).set({k:all})))return false}return true}
+async function addPays(L){const R=[];for(const {p,b,c} of L){const ref=col(p.d.slice(0,7)).doc();if(!await write(ref.set({a:p.a,b,c,n:p.m,d:p.d,r:false,t:new Date(p.d+'T'+p.h).getTime(),pk:p.k})))break;R.push([p.k,ref])}return R}
+const settle=async(add,skip,pend,shops=AP.shops)=>{const was=AP,R=await addPays(add);if(R.length<add.length)return null;await markSeen([...R.map(x=>x[0]),...skip]);AP={...was,shops,pend};await saveAP();return async()=>{for(const x of R)await write(x[1].delete());await markSeen([...R.map(x=>x[0]),...skip],true);AP=was;await saveAP()}};
+async function takeIn(text,quiet){
+  if(!ready)return;if(!pays.length){quiet||toast('Add your payday first, then import your payments.');return}
+  const {out,no}=readPays(text);if(!quiet)skipped=no;if(!out.length&&!no){quiet||toast('There are no payments in that file.');return}
+  const Ms=[...new Set(out.map(p=>p.d.slice(0,7)))];Ms.forEach(watch);for(let i=0;i<80&&!Ms.every(m=>tx[m]);i++)await new Promise(f=>setTimeout(f,100));if(!Ms.every(m=>tx[m])){toast('Your budget could not be read. Try again.');return}
+  const have=new Set([...Object.keys(seen),...AP.pend.map(x=>x.k),...Object.values(tx).flat().map(t=>t.pk).filter(Boolean)]),used=new Set,add=[],pend=[];let early=0;
+  for(const p of out){if(have.has(p.k))continue;if(p.d<pays[0].d){early++;continue}
+    const same=tx[p.d.slice(0,7)].find(t=>!t.pk&&t.b!=='savings'&&t.d===p.d&&t.a===p.a&&!used.has(t.id)),s=AP.shops[skey(p.m)],q={k:p.k,d:p.d,h:p.h,m:p.m,a:p.a,x:p.x};
+    if(!p.ok)pend.push({...q,r:'text'});else if(same){used.add(same.id);pend.push({...q,r:'dup',w:same.n||same.c})}else if(s&&AP.auto)add.push({p,b:s.b,c:s.c});else pend.push({...q,r:'new'})}
+  if(!add.length&&!pend.length){if(quiet)return true;if(AP.pend.length)show('pay');toast(early?`No new payments. ${early} ${early===1?'is':'are'} from before your first payday.`:'No new payments');return}
+  const undo=await settle(add,[],[...AP.pend,...pend]);if(!undo)return;if(!quiet)show('pay');
+  toast([add.length&&`${add.length} added`,pend.length&&`${pend.length} to check`].filter(Boolean).join(', ')+(quiet?' from Apple Pay':''),undo);return true}
+function drawPay(){
+  const P=AP.pend,by=r=>P.filter(x=>x.r===r),row=(x,cls,i,sub)=>`<li class="${cls}"><button data-k="${esc(x.k)}"><span class="ico">${ic(i)}</span><span class="x"><strong>${esc(x.m)}</strong><small>${esc(sub)}</small></span><b>${eur(x.a)}</b></button></li>`;
+  const two=(x,s,g)=>`<div class="inrow"><button class="big lite" data-skip="${esc(x.k)}">${s}</button><button class="big lite" data-add1="${esc(x.k)}">${g}</button></div>`,at=x=>`${dname(x.d,1)}, ${x.h}`;
+  $('paysub').textContent=(P.length?`${P.length} to check`:'Nothing to check')+(skipped?`, ${skipped} declined skipped`:'');
+  const done=Object.values(tx).flat().filter(t=>t.pk&&t.b!=='savings').sort(newest).slice(0,8),S=Object.entries(AP.shops).sort((a,b)=>a[1].n.localeCompare(b[1].n));
+  $('paylist').innerHTML=(by('new').length?`<h2>Needs a category</h2><ul class="e">${by('new').map(x=>row(x,'income','shopping-bag',at(x))).join('')}</ul>`:'')
+   +(by('dup').length?`<h2>Did you already add this?</h2>${by('dup').map(x=>`<ul class="e">${row(x,'income','repeat',`${at(x)}, same amount as ${x.w}`)}</ul>${two(x,'Yes, skip it','No, add it')}`).join('')}`:'')
+   +(by('text').length?`<h2>Please check</h2>${by('text').map(x=>`<ul class="e">${row(x,'income','smartphone',`${at(x)}, ${x.x}`)}</ul>${two(x,'Skip it','Add it')}`).join('')}`:'')
+   +(done.length?`<h2>Added from Apple Pay</h2><ul class="e">${rows(done).replaceAll('data-id=','data-tx=')}</ul>`:'')
+   +(S.length?`<h2>My shops</h2><ul class="e">${S.map(([k,s])=>`<li class="${s.b}"><button data-shop="${esc(k)}"><span class="ico">${ic(icon(s.c))}</span><span class="x"><strong>${esc(s.n)}</strong><small>${B[s.b].n}, ${esc(s.c)}</small></span></button></li>`).join('')}</ul>`:'')
+   +'<button class="big lite" data-imp style="margin-top:26px">Import from txt file</button>'}
+function sheetFor(o){F={r:true,n:'',d:'',...o};edit=null;form();$('toast').hidden=true;$('sheet').showModal()}
+const askShop=x=>{const s=AP.shops[skey(x.m)];sheetFor({a:euros(x.a),b:s?.b||'needs',c:s?.c||'',pay:x})};
+async function savePay(){
+  if($('save').disabled)return;const {b,c,pay:x,shop,r:keep}=F;$('sheet').close();
+  if(shop){AP={...AP,shops:{...AP.shops,[shop.k]:{b,c,n:shop.n}}};if(await saveAP())toast(`${shop.n} is now ${c}`);F={a:'',b:lastB,c:lastC,d:'',n:'',r:false};return}
+  const a=cents(F.a.replace(/,$/,''))||x.a,id=skey(x.m),also=keep&&AP.auto?AP.pend.filter(y=>y.k!==x.k&&y.r==='new'&&skey(y.m)===id):[],gone=new Set([x,...also].map(y=>y.k)),shops=keep?{...AP.shops,[id]:{b,c,n:x.m}}:AP.shops;F={a:'',b:lastB,c:lastC,d:'',n:'',r:false};
+  const undo=await settle([{p:{...x,a},b,c},...also.map(p=>({p,b,c}))],[],AP.pend.filter(y=>!gone.has(y.k)),shops);
+  if(undo)toast(`${gone.size>1?gone.size+' payments':eur(a)} added to ${c}`,undo)}
+async function skipPay(x){const undo=await settle([],[x.k],AP.pend.filter(y=>y.k!==x.k));if(undo)toast('Payment skipped',undo)}
+async function dropPayItem(){const {pay:x,shop}=F;$('sheet').close();F={a:'',b:lastB,c:lastC,d:'',n:'',r:false};if(x)return skipPay(x);const old=AP.shops,s={...old};delete s[shop.k];AP={...AP,shops:s};if(await saveAP())toast(`${shop.n} forgotten`,()=>{AP={...AP,shops:old};saveAP()})}
+$('payb').onclick=$('toshops').onclick=()=>show('pay');$('payback').onclick=()=>show('home');$('imp').onclick=()=>$('txt').click();$('always').onclick=()=>{F.r=!F.r;form()};
+$('p-auto').onchange=e=>{AP={...AP,auto:e.target.checked};saveAP()};
+$('txt').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>5e6)return toast('That file is too big to be your payments file.');let t='';try{t=await f.text()}catch{}e.target.value='';takeIn(t)};
+$('paylist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset,find=k=>AP.pend.find(x=>x.k===k);
+  if('imp' in D)return $('txt').click();if(D.skip)return skipPay(find(D.skip));if(D.shop){const s=AP.shops[D.shop];return sheetFor({a:'1',b:s.b,c:s.c,shop:{k:D.shop,n:s.n}})}
+  if(D.tx){const t=Object.values(tx).flat().find(x=>x.id===D.tx);return t&&open(t)}const x=find(D.add1||D.k);if(x)askShop(x)};
 $('bak').onclick=()=>saveFile({filename:`budgetio-backup-${today()}.json`,data:JSON.stringify(store)}).catch(()=>toast('The backup was not saved.'));
 $('res').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;let n;try{n=JSON.parse(await f.text())}catch{}e.target.value='';
   if(!good(n))return toast('That file is not a Budgetio backup.');const old=store,put=async x=>commit(x);if(await write(put(n)))toast('Backup restored',()=>write(put(old)))};
+// ---- Payments that the shortcut posts as comments in a private GitHub repository.
+// The key stays in this browser under its own name: it is never part of a backup and is sent only to api.github.com.
+let gh=null,ghBusy=false;try{gh=JSON.parse(localStorage.getItem('gh'))}catch{}if(!gh?.repo||!gh.key||!gh.issue)gh=null;
+const keepGh=()=>{try{gh?localStorage.setItem('gh',JSON.stringify(gh)):localStorage.removeItem('gh')}catch{}drawGh()};
+const GHE={401:'GitHub does not accept the key. It may have run out.',403:'The key is not allowed to do this. It needs Issues: Read and write.',404:'GitHub cannot find that repository with this key.',410:'Issues are turned off in that repository.'};
+async function api(path,g=gh,body){const x=await fetch('https://api.github.com/repos/'+g.repo+path,{method:body?'POST':'GET',cache:'no-store',headers:{Authorization:'Bearer '+g.key,Accept:'application/vnd.github+json'},...(body?{body:JSON.stringify(body)}:{})});
+  if(!x.ok){const e=new Error;e.s=x.status===403&&x.headers.get('x-ratelimit-remaining')==='0'?429:x.status;throw e}return x.json()}
+const ghUrl=()=>`https://api.github.com/repos/${gh.repo}/issues/${gh.issue}/comments`;
+function drawGh(){$('ghf').hidden=!!gh;$('gho').hidden=!gh;$('ghb').hidden=!gh?.err;if(!gh)return;const d=gh.last&&new Date(gh.last);
+  $('ghs').textContent=(gh.err?GHE[gh.err]||'GitHub did not answer.':'Connected to '+gh.repo+'.')+(d?` Last checked ${dname(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),1).replace(/^[TY]/,x=>x.toLowerCase())}, ${pad(d.getHours())}:${pad(d.getMinutes())}.`:'');$('ghbt').textContent='Apple Pay payments are not coming in'}
+async function ghCheck(ask){
+  if(!gh||ghBusy||!ready||!ask&&$('sheet').open)return;if(!pays.length){if(ask)toast('Add your payday first, then your payments can come in.');return}
+  ghBusy=true;const g=gh,t0=Date.now();
+  try{const first=pays[0].d,since=g.fp===first&&g.since?new Date(g.since-2*864e5).toISOString():'';let text='',n=0;
+    for(let i=1;i<100;i++){const L=await api(`/issues/${g.issue}/comments?per_page=100&page=${i}${since?'&since='+since:''}`,g);n+=L.length;text+=L.map(c=>c.body||'').join('\n')+'\n';if(L.length<100)break}
+    if(gh!==g)return;const ok=!n||!/;/.test(text)||!readPays(text).out.length||await takeIn(text,true);
+    if(ok){Object.assign(gh,{since:t0,fp:first,last:Date.now()});delete gh.err;keepGh();if(ask&&$('toast').hidden)toast('Checked. Nothing new.')}
+  }catch(e){if(gh===g){if(GHE[e.s]){gh.err=e.s;keepGh()}if(ask)toast(GHE[e.s]||(navigator.onLine?'GitHub did not answer. Try again in a minute.':'You are offline. Payments will come in when you are back online.'))}}finally{ghBusy=false}}
+$('ghr').value=/^[\w-]+\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]+'/budgetio-inbox':'';
+$('ghf').onsubmit=async e=>{e.preventDefault();const g={repo:$('ghr').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/(\.git)?\/*$/,''),key:$('ghk').value.trim()};
+  if(!/^[\w.-]+\/[\w.-]+$/.test(g.repo))return toast('Write the repository as yourname/budgetio-inbox.');if(!g.key)return toast('Paste your key first.');
+  $('ghc').disabled=true;$('ghc').textContent='Connecting…';
+  try{const R=await api('',g);if(!R.private){toast('That repository is public, so anyone could read your payments. Make it private first.');return}
+    const L=await api('/issues?state=all&per_page=100',g);g.issue=(L.filter(x=>!x.pull_request&&x.title==='Budgetio payments').sort((a,b)=>a.number-b.number)[0]||await api('/issues',g,{title:'Budgetio payments',body:'Each comment here is one Apple Pay payment from the iPhone shortcut.'})).number;
+    gh=g;$('ghk').value='';keepGh();toast('Connected');await ghCheck()
+  }catch(e){toast(GHE[e.s]||'GitHub did not answer. Check your connection and try again.')}finally{$('ghc').disabled=false;$('ghc').textContent='Connect'}};
+$('ghn').onclick=()=>ghCheck(true);$('ghb').onclick=()=>{show('set');$('gho').scrollIntoView({block:'center'})};
+$('ghd').onclick=()=>{const old=gh;gh=null;keepGh();toast('Disconnected',()=>{gh=old;keepGh()})};
+$('gha').onclick=async()=>{try{await navigator.clipboard.writeText(ghUrl());toast('Address copied')}catch{toast(ghUrl())}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ghCheck()});addEventListener('online',()=>ghCheck());setInterval(()=>{if(!document.hidden)ghCheck()},60000);
 show('home');
 try{localStorage.setItem(KEY+'-check','1');const raw=localStorage.getItem(KEY);
   if(raw){let o;try{o=JSON.parse(raw)}catch{}if(good(o))store=o;else localStorage.setItem(KEY+'-damaged',raw)}
   db=local;uid='me';dl={save:saveFile};ready=true;
   db.collection(base()).onSnapshot(q=>{baseDocs(q.docs);draw()});
-  for(let i=0;i<6;i++)watch(shift(today().slice(0,7),-i));watch(shift(today().slice(0,7),1));go(ym);navigator.storage?.persist?.().catch(()=>{});
+  for(let i=0;i<6;i++)watch(shift(today().slice(0,7),-i));watch(shift(today().slice(0,7),1));go(ym);drawGh();ghCheck();navigator.storage?.persist?.().catch(()=>{});
 }catch{fail()}
 addEventListener('storage',e=>{if(e.key===KEY){let o;try{o=JSON.parse(e.newValue||'{}')}catch{}if(good(o)){store=o;subsL.forEach(f=>f())}}});
 // Reopened from the Home Screen on a later day: refresh, and move on to a new month
-let seen=today().slice(0,7);document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const m=today().slice(0,7);if(m!==seen&&!$('sheet').open){seen=m;watch(shift(m,1));go(m)}else draw()});
+let lastMonth=today().slice(0,7);document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const m=today().slice(0,7);if(m!==lastMonth&&!$('sheet').open){lastMonth=m;watch(shift(m,1));go(m)}else draw()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 }
